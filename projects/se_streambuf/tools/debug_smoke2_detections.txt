@@ -1,0 +1,4 @@
+pottedplant      prob=52.67% box=[x=0.109 y=0.259 w=0.097 h=0.061]
+dog              prob=97.65% box=[x=0.285 y=0.617 w=0.248 h=0.446]
+truck            prob=86.33% box=[x=0.758 y=0.294 w=0.298 h=0.131]
+bicycle          prob=95.74% box=[x=0.458 y=0.485 w=0.662 h=0.387]

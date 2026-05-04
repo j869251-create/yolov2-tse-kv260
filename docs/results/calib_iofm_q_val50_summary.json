@@ -1,0 +1,102 @@
+{
+  "created": "2026-04-30T13:40:19",
+  "source_checkpoint": "/mnt/d/yolo_se_build/v12_training_files/best.pt",
+  "calibration_images": "/mnt/c/Users/patrick/Desktop/coco_val2017_kv260_50_20260428/images",
+  "image_count": 50,
+  "device": "cuda",
+  "method": "max_abs over board letterbox FP32 activations, q=floor(log2(32767/max_abs))",
+  "old_iofm_q": [
+    14,
+    9,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    11,
+    10,
+    11,
+    10,
+    11,
+    11,
+    10,
+    12,
+    10,
+    9,
+    12,
+    12,
+    11,
+    11,
+    10
+  ],
+  "new_iofm_q": [
+    14,
+    9,
+    9,
+    10,
+    9,
+    10,
+    10,
+    10,
+    10,
+    11,
+    10,
+    11,
+    10,
+    10,
+    11,
+    10,
+    11,
+    10,
+    8,
+    11,
+    11,
+    11,
+    11,
+    9
+  ],
+  "changed_slots": [
+    {
+      "slot": 2,
+      "old": 10,
+      "new": 9
+    },
+    {
+      "slot": 4,
+      "old": 10,
+      "new": 9
+    },
+    {
+      "slot": 13,
+      "old": 11,
+      "new": 10
+    },
+    {
+      "slot": 16,
+      "old": 12,
+      "new": 11
+    },
+    {
+      "slot": 18,
+      "old": 9,
+      "new": 8
+    },
+    {
+      "slot": 19,
+      "old": 12,
+      "new": 11
+    },
+    {
+      "slot": 20,
+      "old": 12,
+      "new": 11
+    },
+    {
+      "slot": 23,
+      "old": 10,
+      "new": 9
+    }
+  ]
+}

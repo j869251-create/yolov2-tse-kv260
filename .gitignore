@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Training and model artifacts
+*.pt
+*.pth
+*.weights
+*.onnx
+*.npz
+*.bin
+*.zip
+weights/
+data/
+datasets/
+
+# Vivado / Vitis / HLS generated files
+.Xil/
+build/
+reports/
+logs/
+v/
+vivado/
+yolo2_int16/
+*.jou
+*.log
+*.wdb
+*.dcp
+*.bit
+*.bit.bin
+*.dtbo
+*.xsa
+*.xo
+*.xclbin
+*.rpt
+
+# Local binaries and sample images
+yolov2_detect
+yolo2_linux
+*.jpg
+*.jpeg
+*.png
+
+# OS/editor files
+.DS_Store
+._*
+Thumbs.db
+.vscode/

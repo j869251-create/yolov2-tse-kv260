@@ -1,0 +1,52 @@
+{
+  "log_file": "/home/ubuntu/yolo-fpga-accelerator/metrics/plain_smoke.log",
+  "board_metrics": {
+    "run_tag": "plain_smoke",
+    "workspace": "/home/ubuntu/yolo-fpga-accelerator",
+    "app_name": "yolov2_accel",
+    "weights_dir": "/home/ubuntu/yolo-fpga-accelerator/weights",
+    "cfg": "/home/ubuntu/yolo-fpga-accelerator/config/yolov2.cfg",
+    "labels": "/home/ubuntu/yolo-fpga-accelerator/config/coco.names",
+    "image": "/home/ubuntu/test_images/dog.jpg",
+    "no_dump": "1",
+    "udmabuf0_sync_mode": "1",
+    "udmabuf1_sync_mode": "1",
+    "udmabuf2_sync_mode": "1",
+    "udmabuf0_bytes": "134217728",
+    "udmabuf1_bytes": "1048576",
+    "udmabuf2_bytes": "33554432",
+    "weights_dir_bytes": "407610398",
+    "weights_reorg_int16_bytes": "101883584",
+    "bias_int16_bytes": "21524",
+    "weight_int16_bytes": "101883584",
+    "weight_int16_q_bytes": "92",
+    "bias_int16_q_bytes": "92",
+    "iofm_q_bytes": "96",
+    "se_param_bytes": "0"
+  },
+  "inference_times_ms": [
+    4750.12
+  ],
+  "layer_summary": {
+    "total_measured_us": 4737840,
+    "total_measured_ms": 4737.84,
+    "slowest_layer": {
+      "layer_index": 29,
+      "layer_type": "conv",
+      "description": "13x13x1280 -> 13x13x1024",
+      "latency_us": 451621,
+      "latency_ms": 451.621,
+      "percent": 9.53
+    }
+  },
+  "detections": {
+    "count": 4
+  },
+  "loaded_files": {
+    "/home/ubuntu/yolo-fpga-accelerator/weights/weights_reorg_int16.bin": 101883584,
+    "/home/ubuntu/yolo-fpga-accelerator/weights/bias_int16.bin": 21524,
+    "/home/ubuntu/yolo-fpga-accelerator/weights/weight_int16_Q.bin": 92,
+    "/home/ubuntu/yolo-fpga-accelerator/weights/bias_int16_Q.bin": 92,
+    "/home/ubuntu/yolo-fpga-accelerator/weights/iofm_Q.bin": 96
+  }
+}

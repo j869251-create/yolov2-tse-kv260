@@ -1,0 +1,58 @@
+{
+  "log_file": "/home/ubuntu/yolov2_single_se/metrics/debug_smoke2.log",
+  "board_metrics": {
+    "run_tag": "debug_smoke2",
+    "workspace": "/home/ubuntu/yolov2_single_se",
+    "app_name": "yolov2_single_se_accel",
+    "weights_dir": "/home/ubuntu/yolov2_single_se/weights/single_se_int16",
+    "cfg": "/home/ubuntu/yolov2_single_se/config/yolov2_single_se.cfg",
+    "labels": "/home/ubuntu/yolov2_single_se/config/coco.names",
+    "image": "/home/ubuntu/test_images/dog.jpg",
+    "no_dump": "1",
+    "udmabuf0_sync_mode": "1",
+    "udmabuf1_sync_mode": "1",
+    "udmabuf2_sync_mode": "1",
+    "udmabuf0_bytes": "134217728",
+    "udmabuf1_bytes": "1048576",
+    "udmabuf2_bytes": "33554432",
+    "weights_dir_bytes": "408397243",
+    "weights_reorg_int16_bytes": "101883584",
+    "bias_int16_bytes": "21524",
+    "weight_int16_bytes": "101883584",
+    "weight_int16_q_bytes": "92",
+    "bias_int16_q_bytes": "92",
+    "iofm_q_bytes": "96",
+    "se_weight_int16_bytes": "262144",
+    "se_bias_int16_bytes": "2176",
+    "se_q_int16_bytes": "16",
+    "se_param_bytes": "264336"
+  },
+  "inference_times_ms": [
+    4812.14
+  ],
+  "layer_summary": {
+    "total_measured_us": 4799776,
+    "total_measured_ms": 4799.776,
+    "slowest_layer": {
+      "layer_index": 29,
+      "layer_type": "conv",
+      "description": "13x13x1280 -> 13x13x1024",
+      "latency_us": 451618,
+      "latency_ms": 451.618,
+      "percent": 9.41
+    }
+  },
+  "detections": {
+    "count": 4
+  },
+  "loaded_files": {
+    "/home/ubuntu/yolov2_single_se/weights/single_se_int16/weights_reorg_int16.bin": 101883584,
+    "/home/ubuntu/yolov2_single_se/weights/single_se_int16/bias_int16.bin": 21524,
+    "/home/ubuntu/yolov2_single_se/weights/single_se_int16/se_weight_int16.bin": 262144,
+    "/home/ubuntu/yolov2_single_se/weights/single_se_int16/se_bias_int16.bin": 2176,
+    "/home/ubuntu/yolov2_single_se/weights/single_se_int16/se_q_int16.bin": 16,
+    "/home/ubuntu/yolov2_single_se/weights/single_se_int16/weight_int16_Q.bin": 92,
+    "/home/ubuntu/yolov2_single_se/weights/single_se_int16/bias_int16_Q.bin": 92,
+    "/home/ubuntu/yolov2_single_se/weights/single_se_int16/iofm_Q.bin": 96
+  }
+}

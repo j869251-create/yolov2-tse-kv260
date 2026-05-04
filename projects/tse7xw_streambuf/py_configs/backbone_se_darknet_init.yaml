@@ -1,0 +1,53 @@
+project_name: backbone_se_yolov2
+run_dir: /mnt/d/yolo_se_build/se_v2/runs/backbone_se_yolov2
+
+dataset:
+  root: /home/patrick/yolo-work/se-yolov2/smoke_dataset
+  train_images: images/train
+  train_labels: labels/train
+  val_images: images/val
+  val_labels: labels/val
+  image_size: 416
+  num_classes: 80
+  class_names_file: /home/patrick/yolo-work/se-yolov2/data/coco.names
+
+model:
+  num_classes: 80
+  darknet_weights: /home/patrick/yolo-work/yolov2.weights
+  init_se_identity: true
+  se_identity_bias: 8.0
+  anchors:
+    - [0.57273, 0.677385]
+    - [1.87446, 2.06253]
+    - [3.33843, 5.47434]
+    - [7.88282, 3.52778]
+    - [9.77052, 9.16828]
+  se_reduction: 16
+  insert_se_after: [22]
+
+train:
+  resume_ckpt: ""
+  init_from_darknet: true
+  pretrained_ckpt: ""
+  freeze_backbone: false
+  epochs: 2
+  batch_size: 2
+  num_workers: 0
+  lr: 0.0001
+  backbone_lr: 0.00002
+  head_lr: 0.00005
+  se_lr: 0.00010
+  weight_decay: 0.0005
+  selection_metric: ap50
+  device: cuda
+  seed: 42
+  save_every: 5
+  mixed_precision: true
+
+loss:
+  lambda_coord: 5.0
+  lambda_noobj: 0.5
+
+infer:
+  conf_threshold: 0.25
+  nms_threshold: 0.45

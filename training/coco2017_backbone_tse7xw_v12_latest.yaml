@@ -1,0 +1,98 @@
+project_name: backbone_tse7xw_yolov2_v12_latest
+run_dir: /home/binke/work/backbone_se_yolo/se-yolov2-tse7xw_v12_20260429/runs/backbone_tse7xw_yolov2_v12_latest
+architecture: backbone_tse7xw
+
+# v12 latest-strategy run:
+# - Use V12 explicit tile-by-tile TSE architecture.
+# - Warm-start from Backbone-SE v10.2 best checkpoint, remapped se_map/fuse_se -> tse_map/fuse_tse.
+# - Use corrected v10.2 loss recipe and no mosaic/mixup.
+# - GPUs 5,6,7 intended via CUDA_VISIBLE_DEVICES in launch command.
+
+dataset:
+  root: /drive1/datasets/coco2017_yolo_ready2
+  train_images: images/train2017
+  train_labels: labels/train2017
+  val_images: images/val2017
+  val_labels: labels/val2017
+  image_size: 416
+  num_classes: 80
+  class_names_file: /home/binke/work/backbone_se_yolo/se-yolov2-tse7xw_v12_20260429/data/coco.names
+
+model:
+  use_se: true
+  num_classes: 80
+  darknet_weights: ""
+  init_se_identity: true
+  se_identity_bias: 8.0
+  anchors:
+    - [0.57273, 0.677385]
+    - [1.87446, 2.06253]
+    - [3.33843, 5.47434]
+    - [7.88282, 3.52778]
+    - [9.77052, 9.16828]
+  tse_reduction: 16
+  insert_tse_after: [22]
+  tse_tile_h: 7
+  tse_tile_w: 0
+
+train:
+  resume_ckpt: ""
+  init_from_darknet: false
+  pretrained_ckpt: /home/binke/work/backbone_se_yolo/backbone_se_train_only_20260420/runs/backbone_se_yolov2_v10_2/best.pt
+  reset_optimizer: false
+  resume_warmup_epochs: 0
+  freeze_backbone: false
+  backbone_freeze_epochs: 0
+
+  optimizer: sgd
+  momentum: 0.9
+  scheduler: multistep
+  lr_milestones: [25, 40]
+  lr_gamma: 0.1
+  warmup_epochs: 1
+  epochs: 50
+
+  batch_size: 32
+  num_workers: 8
+  prefetch_factor: 2
+
+  lr: 1.0e-04
+  backbone_lr: 1.0e-04
+  head_lr: 1.0e-04
+  se_lr: 1.0e-04
+  weight_decay: 0.0005
+  selection_metric: ap50
+  device: cuda
+  seed: 42
+  save_every: 5
+  mixed_precision: true
+  ema_decay: 0.9999
+  grad_clip: 10.0
+
+loss:
+  lambda_coord: 5.0
+  lambda_obj: 5.0
+  lambda_noobj: 1.0
+  use_ciou: false
+  label_smoothing: 0.0
+  ignore_thresh: 0.5
+
+augment:
+  mosaic_prob: 0.0
+  mixup_prob: 0.0
+  multi_scale: true
+  multi_scale_interval: 10
+  close_mosaic_epochs: 0
+
+hires_finetune:
+  epochs: 0
+  image_size: 544
+  lr_factor: 0.1
+  batch_size: 20
+
+infer:
+  conf_threshold: 0.25
+  nms_threshold: 0.45
+
+distill:
+  enabled: false

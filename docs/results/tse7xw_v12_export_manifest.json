@@ -1,0 +1,425 @@
+{
+  "source_checkpoint": "/mnt/d/yolo_se_build/v12_training_files/best.pt",
+  "project_name": "backbone_tse7xw_yolov2_v12_latest",
+  "run_dir": "/home/binke/work/backbone_se_yolo/se-yolov2-tse7xw_v12_20260429/runs/backbone_tse7xw_yolov2_v12_latest",
+  "input_shape": [
+    1,
+    3,
+    416,
+    416
+  ],
+  "num_classes": 80,
+  "anchors": [
+    [
+      0.57273,
+      0.677385
+    ],
+    [
+      1.87446,
+      2.06253
+    ],
+    [
+      3.33843,
+      5.47434
+    ],
+    [
+      7.88282,
+      3.52778
+    ],
+    [
+      9.77052,
+      9.16828
+    ]
+  ],
+  "variant": "backbone_tse7xw",
+  "single_tse_location": "after backbone layer 22, before detection head",
+  "tse_reduction": 16,
+  "tse_tile_h": 7,
+  "tse_tile_w": 0,
+  "exported_files": {
+    "checkpoint_copy": "best.pt",
+    "model_export": "model_export.pt",
+    "folded_conv_params": "conv_bn_folded.npz",
+    "tse_params": "tse_params.npz"
+  },
+  "onnx": {
+    "exported": false,
+    "path": "",
+    "reason": "missing_python_dependency:onnxscript"
+  },
+  "conv_layers": [
+    {
+      "name": "layers.0",
+      "weight_key": "layers_0_weight",
+      "bias_key": "layers_0_bias",
+      "weight_shape": [
+        32,
+        3,
+        3,
+        3
+      ],
+      "bias_shape": [
+        32
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.2",
+      "weight_key": "layers_2_weight",
+      "bias_key": "layers_2_bias",
+      "weight_shape": [
+        64,
+        32,
+        3,
+        3
+      ],
+      "bias_shape": [
+        64
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.4",
+      "weight_key": "layers_4_weight",
+      "bias_key": "layers_4_bias",
+      "weight_shape": [
+        128,
+        64,
+        3,
+        3
+      ],
+      "bias_shape": [
+        128
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.5",
+      "weight_key": "layers_5_weight",
+      "bias_key": "layers_5_bias",
+      "weight_shape": [
+        64,
+        128,
+        1,
+        1
+      ],
+      "bias_shape": [
+        64
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.6",
+      "weight_key": "layers_6_weight",
+      "bias_key": "layers_6_bias",
+      "weight_shape": [
+        128,
+        64,
+        3,
+        3
+      ],
+      "bias_shape": [
+        128
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.8",
+      "weight_key": "layers_8_weight",
+      "bias_key": "layers_8_bias",
+      "weight_shape": [
+        256,
+        128,
+        3,
+        3
+      ],
+      "bias_shape": [
+        256
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.9",
+      "weight_key": "layers_9_weight",
+      "bias_key": "layers_9_bias",
+      "weight_shape": [
+        128,
+        256,
+        1,
+        1
+      ],
+      "bias_shape": [
+        128
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.10",
+      "weight_key": "layers_10_weight",
+      "bias_key": "layers_10_bias",
+      "weight_shape": [
+        256,
+        128,
+        3,
+        3
+      ],
+      "bias_shape": [
+        256
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.12",
+      "weight_key": "layers_12_weight",
+      "bias_key": "layers_12_bias",
+      "weight_shape": [
+        512,
+        256,
+        3,
+        3
+      ],
+      "bias_shape": [
+        512
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.13",
+      "weight_key": "layers_13_weight",
+      "bias_key": "layers_13_bias",
+      "weight_shape": [
+        256,
+        512,
+        1,
+        1
+      ],
+      "bias_shape": [
+        256
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.14",
+      "weight_key": "layers_14_weight",
+      "bias_key": "layers_14_bias",
+      "weight_shape": [
+        512,
+        256,
+        3,
+        3
+      ],
+      "bias_shape": [
+        512
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.15",
+      "weight_key": "layers_15_weight",
+      "bias_key": "layers_15_bias",
+      "weight_shape": [
+        256,
+        512,
+        1,
+        1
+      ],
+      "bias_shape": [
+        256
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.16",
+      "weight_key": "layers_16_weight",
+      "bias_key": "layers_16_bias",
+      "weight_shape": [
+        512,
+        256,
+        3,
+        3
+      ],
+      "bias_shape": [
+        512
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.18",
+      "weight_key": "layers_18_weight",
+      "bias_key": "layers_18_bias",
+      "weight_shape": [
+        1024,
+        512,
+        3,
+        3
+      ],
+      "bias_shape": [
+        1024
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.19",
+      "weight_key": "layers_19_weight",
+      "bias_key": "layers_19_bias",
+      "weight_shape": [
+        512,
+        1024,
+        1,
+        1
+      ],
+      "bias_shape": [
+        512
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.20",
+      "weight_key": "layers_20_weight",
+      "bias_key": "layers_20_bias",
+      "weight_shape": [
+        1024,
+        512,
+        3,
+        3
+      ],
+      "bias_shape": [
+        1024
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.21",
+      "weight_key": "layers_21_weight",
+      "bias_key": "layers_21_bias",
+      "weight_shape": [
+        512,
+        1024,
+        1,
+        1
+      ],
+      "bias_shape": [
+        512
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.22",
+      "weight_key": "layers_22_weight",
+      "bias_key": "layers_22_bias",
+      "weight_shape": [
+        1024,
+        512,
+        3,
+        3
+      ],
+      "bias_shape": [
+        1024
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.23",
+      "weight_key": "layers_23_weight",
+      "bias_key": "layers_23_bias",
+      "weight_shape": [
+        1024,
+        1024,
+        3,
+        3
+      ],
+      "bias_shape": [
+        1024
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "layers.24",
+      "weight_key": "layers_24_weight",
+      "bias_key": "layers_24_bias",
+      "weight_shape": [
+        1024,
+        1024,
+        3,
+        3
+      ],
+      "bias_shape": [
+        1024
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "route_conv",
+      "weight_key": "route_conv_weight",
+      "bias_key": "route_conv_bias",
+      "weight_shape": [
+        64,
+        512,
+        1,
+        1
+      ],
+      "bias_shape": [
+        64
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "fuse_conv",
+      "weight_key": "fuse_conv_weight",
+      "bias_key": "fuse_conv_bias",
+      "weight_shape": [
+        1024,
+        1280,
+        3,
+        3
+      ],
+      "bias_shape": [
+        1024
+      ],
+      "bn_folded": true
+    },
+    {
+      "name": "pred_conv",
+      "weight_key": "pred_conv_weight",
+      "bias_key": "pred_conv_bias",
+      "weight_shape": [
+        425,
+        1024,
+        1,
+        1
+      ],
+      "bias_shape": [
+        425
+      ],
+      "bn_folded": false
+    }
+  ],
+  "tse_layer": {
+    "name": "backbone_tse7xw",
+    "reduction": 16,
+    "fc1_weight_shape": [
+      64,
+      1024,
+      1,
+      1
+    ],
+    "fc1_bias_shape": [
+      64
+    ],
+    "fc2_weight_shape": [
+      1024,
+      64,
+      1,
+      1
+    ],
+    "fc2_bias_shape": [
+      1024
+    ],
+    "insert_after": [
+      22
+    ],
+    "tile_h": 7,
+    "tile_w": 0
+  },
+  "compatibility_note": "This export package targets the backbone-TSE graph used by yolov2_backbone_tse.cfg. Use export_backbone_tse_fpga_bridge.py to generate FPGA-side TSE weight blobs."
+}

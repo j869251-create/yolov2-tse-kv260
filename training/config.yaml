@@ -1,0 +1,89 @@
+architecture: backbone_tse7xw
+augment:
+  close_mosaic_epochs: 0
+  mixup_prob: 0.0
+  mosaic_prob: 0.0
+  multi_scale: true
+  multi_scale_interval: 10
+dataset:
+  class_names_file: /home/binke/work/backbone_se_yolo/se-yolov2-tse7xw_v12_20260429/data/coco.names
+  image_size: 416
+  num_classes: 80
+  root: /drive1/datasets/coco2017_yolo_ready2
+  train_images: images/train2017
+  train_labels: labels/train2017
+  val_images: images/val2017
+  val_labels: labels/val2017
+distill:
+  enabled: false
+hires_finetune:
+  batch_size: 20
+  epochs: 0
+  image_size: 544
+  lr_factor: 0.1
+infer:
+  conf_threshold: 0.25
+  nms_threshold: 0.45
+loss:
+  ignore_thresh: 0.5
+  label_smoothing: 0.0
+  lambda_coord: 5.0
+  lambda_noobj: 1.0
+  lambda_obj: 5.0
+  use_ciou: false
+model:
+  anchors:
+  - - 0.57273
+    - 0.677385
+  - - 1.87446
+    - 2.06253
+  - - 3.33843
+    - 5.47434
+  - - 7.88282
+    - 3.52778
+  - - 9.77052
+    - 9.16828
+  darknet_weights: ''
+  init_se_identity: true
+  insert_tse_after:
+  - 22
+  num_classes: 80
+  se_identity_bias: 8.0
+  tse_reduction: 16
+  tse_tile_h: 7
+  tse_tile_w: 0
+  use_se: true
+project_name: backbone_tse7xw_yolov2_v12_latest
+run_dir: /home/binke/work/backbone_se_yolo/se-yolov2-tse7xw_v12_20260429/runs/backbone_tse7xw_yolov2_v12_latest
+train:
+  backbone_freeze_epochs: 0
+  backbone_lr: 0.0001
+  batch_size: 32
+  device: cuda
+  ema_decay: 0.9999
+  epochs: 50
+  freeze_backbone: false
+  grad_clip: 10.0
+  head_lr: 0.0001
+  init_from_darknet: false
+  lr: 0.0001
+  lr_gamma: 0.1
+  lr_milestones:
+  - 25
+  - 40
+  mixed_precision: true
+  momentum: 0.9
+  num_workers: 8
+  optimizer: sgd
+  prefetch_factor: 2
+  pretrained_ckpt: /home/binke/work/backbone_se_yolo/backbone_se_train_only_20260420/runs/backbone_se_yolov2_v10_2/best.pt
+  reset_optimizer: false
+  resume_ckpt: ''
+  resume_warmup_epochs: 0
+  save_every: 5
+  scheduler: multistep
+  se_lr: 0.0001
+  seed: 42
+  selection_metric: ap50
+  warmup_epochs: 1
+  weight_decay: 0.0005
